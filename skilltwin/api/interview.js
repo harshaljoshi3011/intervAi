@@ -121,7 +121,7 @@ export default async function handler(req, res) {
 
     const report = await askModel(scorePrompt, context);
     const parts = ['correctness', 'quality', 'communication', 'problemSolving'];
-    report.score = Math.round(parts.reduce((sum, k) => sum + Number(report[k] || 0), 0) / 4);
+    report.score = Math.round(parts.reduce((sum, k) => sum + (Number(report[k]) || 0), 0) / 4);
 
     report.saved = false;
     if (process.env.DATABASE_URL && userId) {

@@ -222,6 +222,13 @@ function redirect(res, location) {
 }
 
 export default async function handler(req, res) {
+  if (typeof req.body === 'string') {
+    try {
+      req.body = req.body ? JSON.parse(req.body) : {};
+    } catch {
+      return res.status(400).json({ error: 'Invalid JSON body.' });
+    }
+  }
   const googleEnabled = Boolean(process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET);
   const action = req.query?.action || req.body?.action || '';
 
@@ -346,19 +353,27 @@ export default async function handler(req, res) {
       return res.status(400).json({ error: 'Password must be at least 8 characters.' });
     }
 
-    const existing = await findUserByEmail(email);
-    if (existing) {
-      return res.status(409).json({ error: 'An account with this email already exists. Try signing in.' });
-    }
+    try {
+      const existing = await findUserByEmail(email);
+      if (existing) {
+        return res.status(409).json({ error: 'An account with this email already exists. Try signing in.' });
+      }
 
-    const user = await createUser({
-      name,
-      email,
-      passwordHash: hashPassword(password),
-      provider: 'local'
-    });
-    await issueSession(res, req, user);
-    return res.status(201).json({ user: publicUser(user) });
+      const user = await createUser({
+        name,
+        email,
+        passwordHash: hashPassword(password),
+        provider: 'local'
+      });
+      await issueSession(res, req, user);
+      return res.status(201).json({ user: publicUser(user) });
+    } catch (err) {
+      if (err?.code === '23505') {
+        return res.status(409).json({ error: 'An account with this email already exists. Try signing in.' });
+      }
+      console.error('Signup error:', err);
+      return res.status(500).json({ error: 'Could not create account right now.' });
+    }
   }
 
   if (action === 'signin') {
@@ -366,19 +381,24 @@ export default async function handler(req, res) {
       return res.status(400).json({ error: 'Please enter your password.' });
     }
 
-    const user = await findUserByEmail(email);
-    if (!user) {
-      return res.status(401).json({ error: 'Invalid email or password.' });
-    }
-    if (!user.password_hash) {
-      return res.status(400).json({ error: 'This account uses Google Sign-In. Please continue with Google.' });
-    }
-    if (!verifyPassword(password, user.password_hash)) {
-      return res.status(401).json({ error: 'Invalid email or password.' });
-    }
+    try {
+      const user = await findUserByEmail(email);
+      if (!user) {
+        return res.status(401).json({ error: 'Invalid email or password.' });
+      }
+      if (!user.password_hash) {
+        return res.status(400).json({ error: 'This account uses Google Sign-In. Please continue with Google.' });
+      }
+      if (!verifyPassword(password, user.password_hash)) {
+        return res.status(401).json({ error: 'Invalid email or password.' });
+      }
 
-    await issueSession(res, req, user);
-    return res.json({ user: publicUser(user) });
+      await issueSession(res, req, user);
+      return res.json({ user: publicUser(user) });
+    } catch (err) {
+      console.error('Signin error:', err);
+      return res.status(500).json({ error: 'Could not sign in right now.' });
+    }
   }
 
   return res.status(400).json({ error: 'Unsupported auth action.' });

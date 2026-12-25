@@ -156,7 +156,10 @@ async function send(mode) {
   return data;
 }
 
-$('run').onclick = runTests;
+$('run').onclick = async () => {
+  await runTests();
+  if (original !== null && passed === current.tests.length) endSabotage(true);
+};
 
 $('ask').onclick = async () => {
   const said = $('say').value.trim();
@@ -184,10 +187,14 @@ async function finish() {
   speech += `\nCandidate: ${$('say').value}`;
   setActive(false);
   delete $('result').dataset.state;
-  $('result').textContent = 'Preparing your scorecard…';
+  $('result').textContent = 'Running final tests…';
   await runTests();
+  delete $('result').dataset.state;
+  $('result').textContent = 'Generating scorecard…';
   try {
     showCard(await send('score'));
+    $('result').textContent = `${passed}/${current.tests.length} tests passed`;
+    $('result').dataset.state = passed === current.tests.length ? 'pass' : 'fail';
     loadHistory();
   } catch (err) {
     $('result').textContent = `${err.message}. Press Finish to retry.`;
@@ -202,8 +209,9 @@ function showCard(r) {
   $('summary').textContent = r.summary;
   $('bars').replaceChildren(...['correctness', 'quality', 'communication', 'problemSolving'].map((key) => {
     const label = document.createElement('label');
-    const bar = Object.assign(document.createElement('progress'), { max: 100, value: r[key] });
-    label.append(`${key === 'problemSolving' ? 'problem solving' : key} ${r[key]}`, bar);
+    const scoreVal = Number(r[key]) || 0;
+    const bar = Object.assign(document.createElement('progress'), { max: 100, value: scoreVal });
+    label.append(`${key === 'problemSolving' ? 'problem solving' : key} ${scoreVal}`, bar);
     return label;
   }));
   const notes = [...(r.strengths || []).map((s) => `Good: ${s}`), ...(r.fixes || []).map((s) => `Improve: ${s}`), `Tab switches: ${switches}`];
@@ -217,7 +225,7 @@ async function loadHistory() {
     const rows = await (await fetch(`/api/history?userId=${userId}`)).json();
     showDna(rows);
     $('history').replaceChildren(...rows.map((r) => Object.assign(document.createElement('li'), {
-      textContent: `${new Date(r.created_at).toLocaleDateString('en-IN')}, ${r.question.split(':')[0]}, ${r.score}/100, ${r.verdict}`
+      textContent: `${new Date(r.created_at).toLocaleDateString('en-IN')}, ${(r.question || 'Session').split(':')[0]}, ${r.score}/100, ${r.verdict}`
     })));
   } catch {
     $('history').textContent = 'History is not available right now.';
@@ -349,11 +357,6 @@ $('sabotage').onclick = async () => {
   addLine('Could not plant a bug this time. Try again.');
 };
 
-$('run').addEventListener('click', async () => {
-  await runTests();
-  if (original !== null && passed === current.tests.length) endSabotage(true);
-});
-
 // ---- ghost race: replay your previous attempt ----
 let frames = [], ghostTimers = [], startedAt = 0;
 
@@ -401,7 +404,7 @@ function showDna(rows) {
 
   const average = skills.reduce((sum, s) => sum + s.value, 0) / skills.length;
   const level = average >= 65 ? 'Medium' : 'Easy';
-  const done = rows.map((r) => r.question.split(':')[0]);
+  const done = rows.map((r) => (r.question || '').split(':')[0]);
   let next = questions.findIndex((q) => q.level === level && !done.includes(q.title));
   if (next < 0) next = questions.findIndex((q) => q.level === level);
   if (!running) $('picker').value = next;
