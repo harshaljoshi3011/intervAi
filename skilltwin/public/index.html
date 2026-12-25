@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IntervAI — Live Coding & AI Interviewer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div>
+
+  <div class="shell">
+    <header class="navbar">
+      <a class="brand" href="#top">
+        <span class="brand-emblem" aria-hidden="true">
+          <svg viewBox="0 0 420 380" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="navGlassGrad1" x1="36" y1="88" x2="156" y2="232" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#00f5d4" stop-opacity="0.95" />
+                <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.58" />
+                <stop offset="100%" stop-color="#a855f7" stop-opacity="0.9" />
+              </linearGradient>
+              <linearGradient id="navGlassGrad2" x1="256" y1="42" x2="176" y2="222" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#f0f9ff" stop-opacity="0.95" />
+                <stop offset="48%" stop-color="#a855f7" stop-opacity="0.62" />
+                <stop offset="100%" stop-color="#00f5d4" stop-opacity="0.9" />
+              </linearGradient>
+              <linearGradient id="navGlassGrad3" x1="112" y1="216" x2="178" y2="338" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#00f5d4" stop-opacity="0.86" />
+                <stop offset="55%" stop-color="#818cf8" stop-opacity="0.55" />
+                <stop offset="100%" stop-color="#fb923c" stop-opacity="0.88" />
+              </linearGradient>
+              <linearGradient id="navGlassGrad4" x1="198" y1="200" x2="248" y2="334" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#e879f9" stop-opacity="0.9" />
+                <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.55" />
+                <stop offset="100%" stop-color="#00f5d4" stop-opacity="0.92" />
+              </linearGradient>
+              <linearGradient id="navGlassGrad5" x1="250" y1="62" x2="358" y2="335" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.92" />
+                <stop offset="38%" stop-color="#a855f7" stop-opacity="0.66" />
+                <stop offset="74%" stop-color="#00f5d4" stop-opacity="0.58" />
+                <stop offset="100%" stop-color="#fb923c" stop-opacity="0.92" />
+              </linearGradient>
+            </defs>
+            <g>
+              <polygon points="36,88 86,120 156,232 106,200" fill="url(#navGlassGrad1)" stroke="rgba(224,242,254,0.85)" stroke-width="2.5" />
+              <polygon points="256,42 256,96 176,222 176,166" fill="url(#navGlassGrad2)" stroke="rgba(233,213,255,0.85)" stroke-width="2.5" />
+              <polygon points="145,216 178,274 145,338 112,276" fill="url(#navGlassGrad3)" stroke="rgba(224,242,254,0.8)" stroke-width="2.5" />
+              <polygon points="248,200 248,292 198,334 198,242" fill="url(#navGlassGrad4)" stroke="rgba(245,208,254,0.82)" stroke-width="2.5" />
+              <polygon points="315,62 358,92 358,335 315,305 315,188 250,188 272,152 315,152" fill="url(#navGlassGrad5)" stroke="rgba(224,242,254,0.88)" stroke-width="2.5" />
+            </g>
+          </svg>
+        </span>
+        <span class="brand-text">Interv<span class="brand-ai">AI</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Sections">
+        <a class="active" href="#workspace">Practice</a>
+        <a href="#insights">Skill DNA</a>
+        <a href="#history-card">History</a>
+      </nav>
+
+      <div class="nav-actions">
+        <span id="account-pill" class="account-pill" hidden></span>
+        <button id="auth-action" class="btn-ghost btn-compact" type="button">Sign out</button>
+        <time id="timer" class="timer-pill" title="Remaining time">20:00</time>
+        <button id="start" class="primary cta-pill">Start interview</button>
+      </div>
+    </header>
+
+    <section id="top" class="hero">
+      <span class="hero-badge">AI INTERVIEW PLATFORM</span>
+      <h1 class="hero-title">
+        Ship Clean Code
+        <span>Under Pressure</span>
+      </h1>
+      <p class="hero-sub">
+        Live JavaScript rounds, voice follow-ups, sabotage debugging, and an instant hiring scorecard.
+      </p>
+    </section>
+
+    <main id="workspace" class="ide-window">
+      <div class="window-bar">
+        <div class="window-dots" aria-hidden="true">
+          <span class="dot red"></span>
+          <span class="dot yellow"></span>
+          <span class="dot green"></span>
+        </div>
+        <span id="session-file" class="window-title">intervai-interview-cli</span>
+        <span id="session-status" class="window-pill">READY</span>
+      </div>
+
+      <div class="window-controls">
+        <label class="field">
+          <span class="sr-only">Candidate name</span>
+          <input id="name" placeholder="Your name" autocomplete="name">
+        </label>
+        <label class="field field-grow">
+          <span class="sr-only">Question</span>
+          <select id="picker" aria-label="Question"></select>
+        </label>
+        <button id="start-inline" class="btn-subtle" type="button">Begin round</button>
+      </div>
+
+      <div class="window-body">
+        <section class="you">
+          <div class="prompt-head">
+            <h2 id="qtitle">Pick a question and start</h2>
+            <p id="qtext">Code on the left. Explain your thinking out loud, like a real round.</p>
+          </div>
+
+          <textarea id="code" spellcheck="false" disabled aria-label="Code editor" placeholder="// Select a question and click Start interview to begin coding..."></textarea>
+
+          <div class="action-bar">
+            <div class="row">
+              <button id="run" class="btn-cyan" disabled>Run tests</button>
+              <button id="why" class="btn-ghost" disabled>Why this line?</button>
+              <button id="sabotage" class="btn-ghost" disabled>Sabotage round</button>
+              <button id="finish" class="btn-pink" disabled>Finish and get scorecard</button>
+            </div>
+            <output id="result" class="status-pill"></output>
+          </div>
+
+          <pre id="ghost" hidden></pre>
+        </section>
+
+        <aside class="twin">
+          <div class="orb-stage">
+            <div class="orb-glow" aria-hidden="true"></div>
+            <canvas id="orb" width="300" height="220" aria-hidden="true"></canvas>
+            <span class="orb-caption">INTERVAI VOICE ENGINE</span>
+          </div>
+
+          <div id="log" aria-live="polite"></div>
+
+          <div class="voice-box">
+            <textarea id="say" rows="2" placeholder="Speak with the mic, or type here"></textarea>
+            <div class="row voice-actions">
+              <button id="mic" class="btn-ghost" disabled>Mic on</button>
+              <button id="ask" class="btn-cyan" disabled>Reply to interviewer</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <footer id="insights" class="showcase">
+      <h2 class="section-heading">Built For Real Signal</h2>
+
+      <div class="cards-grid">
+        <article class="feature-card">
+          <span class="card-icon icon-cyan" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="8 7 3 12 8 17"></polyline>
+              <polyline points="16 7 21 12 16 17"></polyline>
+            </svg>
+          </span>
+          <h3>Skill DNA</h3>
+          <div id="dna" class="card-body">Finish one interview to see your skills.</div>
+        </article>
+
+        <article id="history-card" class="feature-card">
+          <span class="card-icon icon-pink" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M18.5 19H6.5a4.5 4.5 0 0 1-.4-8.98A6 6 0 0 1 17.7 8.4a4.5 4.5 0 0 1 .8 10.6Z"></path>
+            </svg>
+          </span>
+          <h3>Past Interviews</h3>
+          <ol id="history" class="card-body history-list"></ol>
+        </article>
+
+        <article class="feature-card">
+          <span class="card-icon icon-emerald" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="3 4">
+              <circle cx="12" cy="12" r="8"></circle>
+            </svg>
+          </span>
+          <h3>IntervAI Safeguards</h3>
+          <div class="card-body telemetry">
+            <p>Why-this-line probes, 2-minute sabotage debugging, and ghost replay built into every round.</p>
+            <div class="telemetry-row">
+              <span>Tab switches</span>
+              <strong id="switches-count">0</strong>
+            </div>
+          </div>
+        </article>
+      </div>
+    </footer>
+  </div>
+
+  <dialog id="card">
+    <div class="dialog-head">
+      <span class="hero-badge">HIRING SCORECARD</span>
+      <h2 id="verdict"></h2>
+    </div>
+    <p id="summary"></p>
+    <div id="bars"></div>
+    <ul id="notes"></ul>
+    <div class="dialog-foot">
+      <button id="close" class="primary cta-pill">Close</button>
+    </div>
+  </dialog>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

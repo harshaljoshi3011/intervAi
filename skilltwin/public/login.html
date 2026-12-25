@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign In — IntervAI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="auth.css">
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div>
+
+  <div class="auth-shell">
+    <section class="brand-showcase" aria-label="IntervAI Brand">
+      <div class="stage assembled mode-levitate" id="stage">
+        <div class="emblem-box" id="emblemBox" title="Click to pulse prism shards">
+          <div class="prism-aura"></div>
+          <div class="anamorphic-flare"></div>
+
+          <svg
+            class="vh-svg"
+            id="vhSvg"
+            viewBox="0 0 420 380"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            role="img"
+            aria-label="IntervAI Crystalline Emblem"
+          >
+            <defs>
+              <linearGradient id="glassGrad1" x1="36" y1="88" x2="156" y2="232" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#00f5d4" stop-opacity="0.92" />
+                <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.52" />
+                <stop offset="100%" stop-color="#a855f7" stop-opacity="0.86" />
+              </linearGradient>
+
+              <linearGradient id="glassGrad2" x1="256" y1="42" x2="176" y2="222" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#f0f9ff" stop-opacity="0.95" />
+                <stop offset="48%" stop-color="#a855f7" stop-opacity="0.58" />
+                <stop offset="100%" stop-color="#00f5d4" stop-opacity="0.88" />
+              </linearGradient>
+
+              <linearGradient id="glassGrad3" x1="112" y1="216" x2="178" y2="338" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#00f5d4" stop-opacity="0.82" />
+                <stop offset="55%" stop-color="#818cf8" stop-opacity="0.48" />
+                <stop offset="100%" stop-color="#fb923c" stop-opacity="0.84" />
+              </linearGradient>
+
+              <linearGradient id="glassGrad4" x1="198" y1="200" x2="248" y2="334" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#e879f9" stop-opacity="0.88" />
+                <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.50" />
+                <stop offset="100%" stop-color="#00f5d4" stop-opacity="0.90" />
+              </linearGradient>
+
+              <linearGradient id="glassGrad5" x1="250" y1="62" x2="358" y2="335" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.90" />
+                <stop offset="38%" stop-color="#a855f7" stop-opacity="0.62" />
+                <stop offset="74%" stop-color="#00f5d4" stop-opacity="0.52" />
+                <stop offset="100%" stop-color="#fb923c" stop-opacity="0.90" />
+              </linearGradient>
+
+              <linearGradient id="sheenSweep" x1="-180" y1="0" x2="120" y2="320" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0" />
+                <stop offset="42%" stop-color="#00f5d4" stop-opacity="0.22" />
+                <stop offset="50%" stop-color="#ffffff" stop-opacity="0.72" />
+                <stop offset="58%" stop-color="#e879f9" stop-opacity="0.22" />
+                <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+                <animateTransform
+                  attributeName="gradientTransform"
+                  type="translate"
+                  from="-240 -30"
+                  to="560 50"
+                  dur="3.8s"
+                  repeatCount="indefinite"
+                />
+              </linearGradient>
+
+              <radialGradient id="cursorLight" cx="50%" cy="50%" r="48%">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.75" />
+                <stop offset="32%" stop-color="#00f5d4" stop-opacity="0.30" />
+                <stop offset="70%" stop-color="#a855f7" stop-opacity="0.10" />
+                <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+              </radialGradient>
+
+              <clipPath id="facetsClip">
+                <polygon points="36,88 86,120 156,232 106,200" />
+                <polygon points="256,42 256,96 176,222 176,166" />
+                <polygon points="145,216 178,274 145,338 112,276" />
+                <polygon points="248,200 248,292 198,334 198,242" />
+                <polygon points="315,62 358,92 358,335 315,305 315,188 250,188 272,152 315,152" />
+              </clipPath>
+            </defs>
+
+            <g class="shard shard-1">
+              <polygon points="36,88 86,120 156,232 106,200" fill="url(#glassGrad1)" stroke="rgba(224,242,254,0.85)" stroke-width="1.5" />
+              <polygon points="36,88 86,120 82,128 45,104" fill="rgba(255,255,255,0.44)" />
+              <polygon points="36,88 106,200 112,193 45,104" fill="rgba(4,8,16,0.46)" />
+            </g>
+
+            <g class="shard shard-2">
+              <polygon points="256,42 256,96 176,222 176,166" fill="url(#glassGrad2)" stroke="rgba(233,213,255,0.85)" stroke-width="1.5" />
+              <polygon points="256,42 176,166 185,168 247,56" fill="rgba(255,255,255,0.42)" />
+              <polygon points="256,96 176,222 185,210 247,92" fill="rgba(0,245,212,0.32)" />
+            </g>
+
+            <g class="shard shard-3">
+              <polygon points="145,216 178,274 145,338 112,276" fill="url(#glassGrad3)" stroke="rgba(224,242,254,0.8)" stroke-width="1.5" />
+              <polygon points="145,216 178,274 166,274 145,233" fill="rgba(255,255,255,0.36)" />
+              <polygon points="178,274 145,338 145,321 166,274" fill="rgba(251,146,60,0.40)" />
+            </g>
+
+            <g class="shard shard-4">
+              <polygon points="248,200 248,292 198,334 198,242" fill="url(#glassGrad4)" stroke="rgba(245,208,254,0.82)" stroke-width="1.5" />
+              <polygon points="248,200 198,242 206,247 240,218" fill="rgba(255,255,255,0.40)" />
+              <polygon points="248,292 198,334 206,320 240,286" fill="rgba(0,245,212,0.38)" />
+            </g>
+
+            <g class="shard shard-5">
+              <polygon points="315,62 358,92 358,335 315,305 315,188 250,188 272,152 315,152" fill="url(#glassGrad5)" stroke="rgba(224,242,254,0.88)" stroke-width="1.6" />
+              <polygon points="315,62 358,92 348,98 323,80" fill="rgba(255,255,255,0.45)" />
+              <polygon points="358,92 358,335 348,320 348,98" fill="rgba(251,146,60,0.42)" />
+              <polygon points="272,152 315,152 323,160 278,160" fill="rgba(0,245,212,0.46)" />
+            </g>
+
+            <g clip-path="url(#facetsClip)" pointer-events="none" id="reflectionLayer">
+              <rect x="0" y="0" width="420" height="380" fill="url(#sheenSweep)" />
+              <rect x="0" y="0" width="420" height="380" fill="url(#cursorLight)" opacity="0.85" />
+            </g>
+          </svg>
+        </div>
+
+        <div class="wordmark-wrap">
+          <div class="wordmark" aria-label="IntervAI">
+            <span class="letter letter-main">Interv</span><span class="letter letter-ai">AI</span>
+          </div>
+          <p class="brand-tagline">
+            Live coding rounds, adaptive AI voice follow-ups, sabotage debugging, and Skill DNA built to follow your account.
+          </p>
+          <div class="feature-pills">
+            <span>Voice AI Twin</span>
+            <span>Sabotage Round</span>
+            <span>Skill DNA</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <main class="auth-panel">
+      <div class="window-card">
+        <div class="window-bar">
+          <div class="window-dots" aria-hidden="true">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+          </div>
+          <span class="window-title" id="auth-window-title">intervai-auth</span>
+          <span class="window-pill">SECURE</span>
+        </div>
+
+        <div class="auth-body">
+          <div class="mode-tabs" role="tablist" aria-label="Authentication mode">
+            <button id="tab-signin" class="mode-tab active" type="button" role="tab" aria-selected="true">Sign in</button>
+            <button id="tab-signup" class="mode-tab" type="button" role="tab" aria-selected="false">Create account</button>
+          </div>
+
+          <div class="auth-header">
+            <h1 id="auth-heading">Welcome back</h1>
+            <p id="auth-sub">Sign in to continue your IntervAI practice and track your Skill DNA.</p>
+          </div>
+
+          <button id="google-btn" class="google-btn" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#EA4335" d="M12 10.2v3.9h5.5c-.24 1.25-.96 2.31-2.04 3.02l3.3 2.56c1.92-1.77 3.04-4.38 3.04-7.48 0-.72-.06-1.41-.19-2.08H12Z"/>
+              <path fill="#34A853" d="M12 22c2.75 0 5.06-.91 6.75-2.47l-3.3-2.56c-.91.61-2.08.98-3.45.98-2.65 0-4.9-1.79-5.7-4.2H2.89v2.64A10.2 10.2 0 0 0 12 22Z"/>
+              <path fill="#4A90E2" d="M6.3 13.75a6.1 6.1 0 0 1 0-3.9V7.21H2.89a10.2 10.2 0 0 0 0 9.18l3.41-2.64Z"/>
+              <path fill="#FBBC05" d="M12 5.85c1.5 0 2.84.52 3.9 1.53l2.92-2.92C17.05 2.82 14.74 1.8 12 1.8A10.2 10.2 0 0 0 2.89 7.21l3.41 2.64c.8-2.41 3.05-4 5.7-4Z"/>
+            </svg>
+            <span id="google-btn-label">Sign in with Google</span>
+          </button>
+
+          <div class="divider"><span>or continue with email</span></div>
+
+          <form id="auth-form" novalidate>
+            <div id="name-group" class="input-group" hidden>
+              <label for="auth-name">Full name</label>
+              <input id="auth-name" name="name" type="text" placeholder="Alex Rivera" autocomplete="name">
+            </div>
+
+            <div class="input-group">
+              <label for="auth-email">Email address</label>
+              <input id="auth-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+            </div>
+
+            <div class="input-group">
+              <div class="label-row">
+                <label for="auth-password">Password</label>
+                <span id="pw-hint" class="pw-hint" hidden>Min. 8 characters</span>
+              </div>
+              <div class="pw-wrap">
+                <input id="auth-password" name="password" type="password" placeholder="••••••••" autocomplete="current-password" required>
+                <button id="toggle-pw" class="pw-toggle" type="button" aria-label="Show password">Show</button>
+              </div>
+            </div>
+
+            <div id="auth-alert" class="auth-alert" role="alert" hidden></div>
+
+            <button id="auth-submit" class="cta-pill submit-btn" type="submit">Sign in to IntervAI</button>
+          </form>
+
+          <div class="auth-footer">
+            <span id="switch-prompt">New to IntervAI?</span>
+            <button id="switch-mode" class="link-btn" type="button">Create an account</button>
+            <span class="sep" aria-hidden="true">·</span>
+            <button id="guest-btn" class="link-btn muted-link" type="button">Continue as guest</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="login.js"></script>
+</body>
+</html>
