@@ -90,6 +90,11 @@ async function getAuthSecret() {
   const envSecret = process.env.AUTH_SECRET || process.env.SESSION_SECRET;
   if (envSecret) return envSecret;
 
+  const apiSecret = process.env.GEMINI_API_KEY || process.env.GROQ_API_KEY;
+  if (apiSecret) {
+    return crypto.createHmac('sha256', apiSecret).update('intervai-session-secret').digest('hex');
+  }
+
   const store = await readLocalStore();
   if (!store.secret) {
     store.secret = crypto.randomBytes(32).toString('hex');

@@ -7,7 +7,7 @@ Stack: HTML, CSS, JavaScript, Vercel functions, Neon Postgres, Gemini / Groq API
 ## Deploy
 1. Neon: create a project, run `schema.sql` in the SQL Editor, copy the connection string.
 2. API key: create a Gemini or Groq API key.
-3. Push this folder to GitHub and import it in Vercel (Framework preset: Other).
+3. Push this repository to GitHub and import it in Vercel (Framework preset: Other; works from repo root or with Root Directory set to `skilltwin`).
 4. Add `GROQ_API_KEY` (or `GEMINI_API_KEY`), `DATABASE_URL`, `AUTH_SECRET`, and optionally `GROQ_MODEL`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, then deploy.
 
 ## Run locally
