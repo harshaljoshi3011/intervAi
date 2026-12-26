@@ -1,20 +1,22 @@
 :root {
-  --bg: #070a12;
-  --card: #111624;
-  --terminal: #090d16;
-  --border: rgba(255, 255, 255, 0.09);
-  --border-strong: rgba(255, 255, 255, 0.18);
-  --ink: #f3f6ff;
-  --muted: #94a3b8;
-  --subtle: #64748b;
+  --bg: #101115;
+  --card: #18191e;
+  --terminal: #111216;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --ink: #f1f4f9;
+  --muted: #8b92a1;
+  --subtle: #5c6370;
+  --copper: #e08253;
+  --blue: #6f95ff;
   --cyan: #00f5d4;
-  --you: #36e2ff;
+  --you: #6f95ff;
   --violet: #a855f7;
-  --pink: #f44ca7;
+  --pink: #e08253;
   --danger: #fda4af;
   --danger-bg: rgba(127, 29, 49, 0.52);
-  --info: #7dd3fc;
-  --info-bg: rgba(14, 74, 110, 0.45);
+  --info: #93b4ff;
+  --info-bg: rgba(45, 68, 128, 0.35);
 }
 
 * {
@@ -39,9 +41,9 @@ body {
   pointer-events: none;
   z-index: 0;
   background:
-    radial-gradient(640px circle at 24% 46%, rgba(0, 245, 212, 0.11), transparent 58%),
-    radial-gradient(560px circle at 76% 24%, rgba(244, 76, 167, 0.10), transparent 60%),
-    radial-gradient(540px circle at 50% 84%, rgba(168, 85, 247, 0.08), transparent 60%);
+    radial-gradient(600px circle at 24% 44%, rgba(224, 130, 83, 0.09), transparent 58%),
+    radial-gradient(580px circle at 78% 26%, rgba(111, 149, 255, 0.09), transparent 60%),
+    radial-gradient(500px circle at 50% 88%, rgba(0, 245, 212, 0.04), transparent 60%);
 }
 
 .auth-shell {
@@ -203,19 +205,22 @@ body {
   font-weight: 600;
   padding: 5px 12px;
   border-radius: 999px;
-  color: #7eeeff;
-  background: rgba(16, 63, 78, 0.45);
-  border: 1px solid rgba(54, 226, 255, 0.24);
+  color: #a9c1ff;
+  background: rgba(111, 149, 255, 0.1);
+  border: 1px solid rgba(111, 149, 255, 0.24);
 }
 
 /* Right Auth Card */
 .window-card {
-  background: linear-gradient(180deg, rgba(20, 26, 41, 0.96), rgba(13, 17, 28, 0.98));
+  background:
+    radial-gradient(420px circle at 10% 0%, rgba(224, 130, 83, 0.09), transparent 55%),
+    radial-gradient(420px circle at 95% 100%, rgba(111, 149, 255, 0.09), transparent 55%),
+    linear-gradient(180deg, #1b1d23 0%, #15161b 100%);
   border: 1px solid var(--border);
-  border-radius: 18px;
+  border-radius: 16px;
   box-shadow:
-    0 28px 80px rgba(0, 0, 0, 0.6),
-    0 0 0 1px rgba(54, 226, 255, 0.05);
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 24px 64px rgba(0, 0, 0, 0.65);
   overflow: hidden;
 }
 
@@ -257,9 +262,9 @@ body {
   letter-spacing: 0.08em;
   padding: 3px 10px;
   border-radius: 999px;
-  color: #52e5ff;
-  background: rgba(16, 63, 78, 0.56);
-  border: 1px solid rgba(54, 226, 255, 0.28);
+  color: var(--copper);
+  background: rgba(224, 130, 83, 0.12);
+  border: 1px solid rgba(224, 130, 83, 0.28);
 }
 
 .auth-body {
@@ -293,9 +298,9 @@ body {
 }
 
 .mode-tab.active {
-  background: rgba(54, 226, 255, 0.14);
+  background: rgba(111, 149, 255, 0.14);
   color: #ffffff;
-  box-shadow: inset 0 0 0 1px rgba(54, 226, 255, 0.34);
+  box-shadow: inset 0 0 0 1px rgba(111, 149, 255, 0.34);
 }
 
 .auth-header h1 {
@@ -458,21 +463,21 @@ input:focus {
 }
 
 .cta-pill {
-  border: none;
-  border-radius: 999px;
-  color: #071019;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  color: #ffffff;
   font: inherit;
   font-size: 0.94rem;
   font-weight: 700;
   padding: 12px 22px;
   cursor: pointer;
-  background: linear-gradient(95deg, #00f5d4 0%, #36e2ff 36%, #9b7dff 68%, #f44ca7 100%);
-  box-shadow: 0 8px 28px rgba(54, 226, 255, 0.22), 0 4px 20px rgba(244, 76, 167, 0.18);
-  transition: transform 120ms ease, box-shadow 150ms ease, opacity 150ms ease;
+  background: linear-gradient(100deg, #de7e4d 0%, #7d79d8 52%, #5d87f6 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 8px 26px rgba(0, 0, 0, 0.45);
+  transition: transform 120ms ease, filter 150ms ease, opacity 150ms ease;
 }
 
 .cta-pill:hover:enabled {
-  box-shadow: 0 10px 34px rgba(54, 226, 255, 0.34), 0 4px 24px rgba(244, 76, 167, 0.28);
+  filter: brightness(1.08);
 }
 
 .cta-pill:disabled {

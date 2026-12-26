@@ -5,6 +5,56 @@ let userId = localStorage.getItem('uid') || crypto.randomUUID();
 localStorage.setItem('uid', userId);
 let authMode = 'guest';
 
+function runIntroAnimation() {
+  const root = document.documentElement;
+  const url = new URL(location.href);
+  if (url.searchParams.has('intro')) {
+    url.searchParams.delete('intro');
+    history.replaceState({}, '', url.pathname + url.search + url.hash);
+  }
+  const shouldPlay = root.classList.contains('intro-pending') || sessionStorage.getItem('intervai_play_intro') === '1';
+  sessionStorage.removeItem('intervai_play_intro');
+  if (!shouldPlay) return;
+
+  const overlay = $('vhtech-intro');
+  if (!overlay) {
+    root.classList.remove('intro-pending');
+    return;
+  }
+
+  let finished = false;
+  const finishIntro = () => {
+    if (finished) return;
+    finished = true;
+    root.classList.remove('intro-pending', 'intro-playing');
+  };
+
+  $('skip-intro')?.addEventListener('click', finishIntro, { once: true });
+  overlay.addEventListener('animationend', (e) => {
+    if (e.target === overlay) finishIntro();
+  });
+  setTimeout(finishIntro, 2750);
+
+  requestAnimationFrame(() => {
+    root.classList.remove('intro-pending');
+    root.classList.add('intro-playing');
+  });
+}
+
+function syncCandidateBadge() {
+  if (!$('candidate-badge')) return;
+  const val = $('name')?.value.trim();
+  $('candidate-badge').textContent = val || 'Ready for coding round';
+}
+
+function updateGauge(ok = 0, total = 0) {
+  const pct = total > 0 ? Math.round((ok / total) * 100) : 0;
+  const circ = 452.39;
+  if ($('gauge-ring')) $('gauge-ring').style.strokeDashoffset = String(circ * (1 - pct / 100));
+  if ($('gauge-score')) $('gauge-score').textContent = `${pct}%`;
+  if ($('gauge-tests')) $('gauge-tests').textContent = `${ok} / ${total}`;
+}
+
 async function initAuth() {
   const isGuest = sessionStorage.getItem('intervai_guest') === '1';
   try {
@@ -14,6 +64,7 @@ async function initAuth() {
       authMode = 'user';
       userId = data.user.id;
       if ($('name') && !$('name').value) $('name').value = data.user.name;
+      syncCandidateBadge();
       if ($('account-pill')) {
         $('account-pill').textContent = data.user.name;
         $('account-pill').hidden = false;
@@ -39,8 +90,16 @@ async function initAuth() {
     $('account-pill').hidden = false;
   }
   if ($('auth-action')) $('auth-action').textContent = 'Sign in';
+  syncCandidateBadge();
   loadHistory();
 }
+
+$('name')?.addEventListener('input', syncCandidateBadge);
+document.querySelectorAll('.mini-chip[data-pick]').forEach((chip) => {
+  chip.addEventListener('click', () => {
+    if (!running && $('picker')) $('picker').value = chip.dataset.pick;
+  });
+});
 
 $('auth-action')?.addEventListener('click', async () => {
   if (authMode === 'user') {
@@ -97,6 +156,8 @@ $('start').onclick = () => {
   delete $('result').dataset.state;
   if ($('session-file')) $('session-file').textContent = `${current.fn}.js · ${current.level}`;
   if ($('switches-count')) $('switches-count').textContent = '0';
+  updateGauge(0, current.tests.length);
+  syncCandidateBadge();
   setActive(true);
   speak(`Let's begin with ${current.title}. Tell me your approach before you code.`);
   clock = setInterval(() => {
@@ -130,6 +191,7 @@ function runTests() {
       passed = ok;
       $('result').textContent = message || `${ok}/${current.tests.length} tests passed`;
       $('result').dataset.state = !message && ok === current.tests.length ? 'pass' : 'fail';
+      updateGauge(ok, current.tests.length);
       resolve();
     };
     const limit = setTimeout(() => done(0, 'Time limit exceeded'), 2000);
@@ -284,7 +346,7 @@ function draw(t) {
       const r = 35 + ring * 13 + wobble;
       ctx.lineTo(150 + Math.cos(a) * r, 110 + Math.sin(a) * r);
     }
-    ctx.strokeStyle = ring % 2 ? '#36e2ff' : '#f44ca7';
+    ctx.strokeStyle = ring % 2 ? '#6f95ff' : '#e08253';
     ctx.globalAlpha = 1 - ring * 0.16;
     ctx.stroke();
   }
@@ -292,6 +354,7 @@ function draw(t) {
   if (!calm) requestAnimationFrame(draw);
 }
 draw(0);
+runIntroAnimation();
 initAuth();
 
 // ---- why this line ----
@@ -403,6 +466,7 @@ function showDna(rows) {
   }));
 
   const average = skills.reduce((sum, s) => sum + s.value, 0) / skills.length;
+  if ($('dna-headline')) $('dna-headline').textContent = `${Math.round(average)} / 100`;
   const level = average >= 65 ? 'Medium' : 'Easy';
   const done = rows.map((r) => (r.question || '').split(':')[0]);
   let next = questions.findIndex((q) => q.level === level && !done.includes(q.title));

@@ -309,7 +309,7 @@ export default async function handler(req, res) {
           });
         }
         await issueSession(res, req, user);
-        return redirect(res, '/');
+        return redirect(res, '/?intro=1');
       } catch (err) {
         console.error('Google OAuth callback error:', err);
         return redirect(res, '/login.html?error=google_auth_failed');

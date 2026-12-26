@@ -108,6 +108,7 @@ $('auth-form').onsubmit = async (e) => {
       throw new Error(data.error || 'Authentication failed.');
     }
     sessionStorage.removeItem('intervai_guest');
+    sessionStorage.setItem('intervai_play_intro', '1');
     location.href = '/';
   } catch (err) {
     showAlert(err.message);

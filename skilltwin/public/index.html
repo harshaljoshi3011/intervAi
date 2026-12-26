@@ -4,16 +4,68 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>IntervAI — Live Coding & AI Interviewer</title>
+  <script>
+    if (sessionStorage.getItem('intervai_play_intro') === '1' || new URLSearchParams(location.search).get('intro') === '1') {
+      document.documentElement.classList.add('intro-pending');
+    }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="ambient" aria-hidden="true"></div>
+  <!-- Post-Login VHTECH Crystalline Zoom++++ Intro Overlay -->
+  <div id="vhtech-intro" class="vhtech-intro" aria-hidden="true">
+    <div class="intro-stage" id="intro-stage">
+      <div class="intro-aura"></div>
+      <div class="intro-emblem">
+        <svg viewBox="0 0 420 380" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="introGrad1" x1="36" y1="88" x2="156" y2="232" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#00f5d4" stop-opacity="0.95" />
+              <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.58" />
+              <stop offset="100%" stop-color="#a855f7" stop-opacity="0.9" />
+            </linearGradient>
+            <linearGradient id="introGrad2" x1="256" y1="42" x2="176" y2="222" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#f0f9ff" stop-opacity="0.95" />
+              <stop offset="48%" stop-color="#a855f7" stop-opacity="0.62" />
+              <stop offset="100%" stop-color="#00f5d4" stop-opacity="0.9" />
+            </linearGradient>
+            <linearGradient id="introGrad3" x1="112" y1="216" x2="178" y2="338" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#00f5d4" stop-opacity="0.86" />
+              <stop offset="55%" stop-color="#818cf8" stop-opacity="0.55" />
+              <stop offset="100%" stop-color="#fb923c" stop-opacity="0.88" />
+            </linearGradient>
+            <linearGradient id="introGrad4" x1="198" y1="200" x2="248" y2="334" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#e879f9" stop-opacity="0.9" />
+              <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.55" />
+              <stop offset="100%" stop-color="#00f5d4" stop-opacity="0.92" />
+            </linearGradient>
+            <linearGradient id="introGrad5" x1="250" y1="62" x2="358" y2="335" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.92" />
+              <stop offset="38%" stop-color="#a855f7" stop-opacity="0.66" />
+              <stop offset="74%" stop-color="#00f5d4" stop-opacity="0.58" />
+              <stop offset="100%" stop-color="#fb923c" stop-opacity="0.92" />
+            </linearGradient>
+          </defs>
+          <polygon points="36,88 86,120 156,232 106,200" fill="url(#introGrad1)" stroke="rgba(224,242,254,0.9)" stroke-width="1.8" />
+          <polygon points="256,42 256,96 176,222 176,166" fill="url(#introGrad2)" stroke="rgba(233,213,255,0.9)" stroke-width="1.8" />
+          <polygon points="145,216 178,274 145,338 112,276" fill="url(#introGrad3)" stroke="rgba(224,242,254,0.85)" stroke-width="1.8" />
+          <polygon points="248,200 248,292 198,334 198,242" fill="url(#introGrad4)" stroke="rgba(245,208,254,0.85)" stroke-width="1.8" />
+          <polygon points="315,62 358,92 358,335 315,305 315,188 250,188 272,152 315,152" fill="url(#introGrad5)" stroke="rgba(224,242,254,0.9)" stroke-width="1.8" />
+        </svg>
+      </div>
+      <div class="intro-wordmark">
+        <span class="vh-part">VH</span><span class="tech-part">TECH</span>
+      </div>
+      <div class="intro-sub">INTERVAI PLATFORM</div>
+    </div>
+    <button id="skip-intro" class="skip-intro" type="button">Skip</button>
+  </div>
 
   <div class="shell">
-    <header class="navbar">
+    <header class="topbar">
       <a class="brand" href="#top">
         <span class="brand-emblem" aria-hidden="true">
           <svg viewBox="0 0 420 380" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -45,155 +97,233 @@
                 <stop offset="100%" stop-color="#fb923c" stop-opacity="0.92" />
               </linearGradient>
             </defs>
-            <g>
-              <polygon points="36,88 86,120 156,232 106,200" fill="url(#navGlassGrad1)" stroke="rgba(224,242,254,0.85)" stroke-width="2.5" />
-              <polygon points="256,42 256,96 176,222 176,166" fill="url(#navGlassGrad2)" stroke="rgba(233,213,255,0.85)" stroke-width="2.5" />
-              <polygon points="145,216 178,274 145,338 112,276" fill="url(#navGlassGrad3)" stroke="rgba(224,242,254,0.8)" stroke-width="2.5" />
-              <polygon points="248,200 248,292 198,334 198,242" fill="url(#navGlassGrad4)" stroke="rgba(245,208,254,0.82)" stroke-width="2.5" />
-              <polygon points="315,62 358,92 358,335 315,305 315,188 250,188 272,152 315,152" fill="url(#navGlassGrad5)" stroke="rgba(224,242,254,0.88)" stroke-width="2.5" />
-            </g>
+            <polygon points="36,88 86,120 156,232 106,200" fill="url(#navGlassGrad1)" stroke="rgba(224,242,254,0.85)" stroke-width="2.5" />
+            <polygon points="256,42 256,96 176,222 176,166" fill="url(#navGlassGrad2)" stroke="rgba(233,213,255,0.85)" stroke-width="2.5" />
+            <polygon points="145,216 178,274 145,338 112,276" fill="url(#navGlassGrad3)" stroke="rgba(224,242,254,0.8)" stroke-width="2.5" />
+            <polygon points="248,200 248,292 198,334 198,242" fill="url(#navGlassGrad4)" stroke="rgba(245,208,254,0.82)" stroke-width="2.5" />
+            <polygon points="315,62 358,92 358,335 315,305 315,188 250,188 272,152 315,152" fill="url(#navGlassGrad5)" stroke="rgba(224,242,254,0.88)" stroke-width="2.5" />
           </svg>
         </span>
         <span class="brand-text">Interv<span class="brand-ai">AI</span></span>
       </a>
 
       <nav class="nav-links" aria-label="Sections">
-        <a class="active" href="#workspace">Practice</a>
-        <a href="#insights">Skill DNA</a>
-        <a href="#history-card">History</a>
+        <a class="active" href="#workspace">Workbench</a>
+        <a href="#dna-tile">Skill DNA</a>
+        <a href="#history-tile">Ledger</a>
       </nav>
 
       <div class="nav-actions">
         <span id="account-pill" class="account-pill" hidden></span>
-        <button id="auth-action" class="btn-ghost btn-compact" type="button">Sign out</button>
+        <button id="auth-action" class="btn-subtle btn-compact" type="button">Sign out</button>
         <time id="timer" class="timer-pill" title="Remaining time">20:00</time>
         <button id="start" class="primary cta-pill">Start interview</button>
       </div>
     </header>
 
-    <section id="top" class="hero">
-      <span class="hero-badge">AI INTERVIEW PLATFORM</span>
-      <h1 class="hero-title">
-        Ship Clean Code
-        <span>Under Pressure</span>
-      </h1>
-      <p class="hero-sub">
-        Live JavaScript rounds, voice follow-ups, sabotage debugging, and an instant hiring scorecard.
-      </p>
-    </section>
-
-    <main id="workspace" class="ide-window">
-      <div class="window-bar">
-        <div class="window-dots" aria-hidden="true">
-          <span class="dot red"></span>
-          <span class="dot yellow"></span>
-          <span class="dot green"></span>
+    <main id="top" class="bento-grid">
+      <!-- Tile 1: Vault Security / Safeguards (Copper) -->
+      <section class="bento-tile tile-copper span-3 vault-tile">
+        <div class="vault-visual" aria-hidden="true">
+          <div class="vault-ring r1"></div>
+          <div class="vault-ring r2"></div>
+          <div class="vault-core">
+            <span class="vault-slot"></span>
+          </div>
         </div>
-        <span id="session-file" class="window-title">intervai-interview-cli</span>
-        <span id="session-status" class="window-pill">READY</span>
-      </div>
+        <div class="tile-meta-row">
+          <span id="session-status" class="status-badge">READY</span>
+          <span id="session-file" class="mono-dim">intervai-cli</span>
+        </div>
+        <h2 class="tile-title copper">Enterprise Grade<br>Interview Safeguards</h2>
+      </section>
 
-      <div class="window-controls">
-        <label class="field">
-          <span class="sr-only">Candidate name</span>
-          <input id="name" placeholder="Your name" autocomplete="name">
-        </label>
-        <label class="field field-grow">
-          <span class="sr-only">Question</span>
-          <select id="picker" aria-label="Question"></select>
-        </label>
-        <button id="start-inline" class="btn-subtle" type="button">Begin round</button>
-      </div>
+      <!-- Tile 2: Synchronize Round & Setup (Copper) -->
+      <section class="bento-tile tile-copper span-5 setup-tile">
+        <div class="app-tiles-dock" aria-hidden="true">
+          <div class="app-tile tile-green">JS</div>
+          <div class="app-tile tile-sky">AI</div>
+          <div class="app-tile tile-light">MIC</div>
+          <div class="app-tile tile-warm">DNA</div>
+        </div>
+        <div class="setup-controls">
+          <label class="field">
+            <span class="sr-only">Candidate name</span>
+            <input id="name" placeholder="Candidate name" autocomplete="name">
+          </label>
+          <label class="field field-grow">
+            <span class="sr-only">Question</span>
+            <select id="picker" aria-label="Question"></select>
+          </label>
+          <button id="start-inline" class="btn-copper" type="button">Begin round</button>
+        </div>
+        <h2 class="tile-title copper">Synchronize Challenges & Tools</h2>
+      </section>
 
-      <div class="window-body">
-        <section class="you">
-          <div class="prompt-head">
-            <h2 id="qtitle">Pick a question and start</h2>
-            <p id="qtext">Code on the left. Explain your thinking out loud, like a real round.</p>
+      <!-- Tile 3: Tall Right Skill DNA Analytics Card (Periwinkle Blue, spans 2 rows) -->
+      <section id="dna-tile" class="bento-tile tile-blue span-4 row-span-2 analytics-tile">
+        <div class="analytics-head">
+          <div>
+            <span class="micro-label">READINESS</span>
+            <div class="big-metric" id="dna-headline">Skill DNA</div>
           </div>
+          <div class="split-metrics">
+            <span><small>MODE</small><strong>JS + VOICE</strong></span>
+            <span><small>TARGET</small><strong>HIRE</strong></span>
+          </div>
+        </div>
 
-          <textarea id="code" spellcheck="false" disabled aria-label="Code editor" placeholder="// Select a question and click Start interview to begin coding..."></textarea>
+        <svg class="sparkline" viewBox="0 0 320 76" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="sparkFill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#6f95ff" stop-opacity="0.28" />
+              <stop offset="100%" stop-color="#6f95ff" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+          <path d="M0,58 L38,54 L76,60 L114,42 L152,46 L190,26 L228,34 L266,18 L296,24 L320,10 L320,76 L0,76 Z" fill="url(#sparkFill)" />
+          <polyline points="0,58 38,54 76,60 114,42 152,46 190,26 228,34 266,18 296,24 320,10" fill="none" stroke="#7aa2ff" stroke-width="2" />
+        </svg>
 
-          <div class="action-bar">
-            <div class="row">
-              <button id="run" class="btn-cyan" disabled>Run tests</button>
-              <button id="why" class="btn-ghost" disabled>Why this line?</button>
-              <button id="sabotage" class="btn-ghost" disabled>Sabotage round</button>
-              <button id="finish" class="btn-pink" disabled>Finish and get scorecard</button>
+        <div id="dna" class="dna-bars">Finish one interview to see your skills.</div>
+        <h2 class="tile-title blue">Skill DNA & Readiness Breakdown</h2>
+      </section>
+
+      <!-- Tile 4: Active Challenge Prompt (Copper) -->
+      <section class="bento-tile tile-copper span-4 prompt-tile">
+        <div class="inset-panel">
+          <div class="inset-head">
+            <span class="micro-label">ACTIVE PROMPT</span>
+            <span class="pill-warm">20:00 LIMIT</span>
+          </div>
+          <h3 id="qtitle">Pick a question and start</h3>
+          <p id="qtext">Code on the left. Explain your thinking out loud, like a real round.</p>
+        </div>
+        <h2 class="tile-title copper">Automated Round Briefing</h2>
+      </section>
+
+      <!-- Tile 5: Custom Roles & Session Telemetry (Periwinkle Blue) -->
+      <section class="bento-tile tile-blue span-4 roles-tile">
+        <div class="role-stack">
+          <div class="role-card">
+            <div class="avatar avatar-warm" aria-hidden="true">C</div>
+            <div class="role-info">
+              <span class="role-pill pill-rose">Candidate</span>
+              <strong id="candidate-badge">Ready for coding round</strong>
+              <small>Tab switches monitored: <span id="switches-count">0</span></small>
             </div>
-            <output id="result" class="status-pill"></output>
           </div>
-
-          <pre id="ghost" hidden></pre>
-        </section>
-
-        <aside class="twin">
-          <div class="orb-stage">
-            <div class="orb-glow" aria-hidden="true"></div>
-            <canvas id="orb" width="300" height="220" aria-hidden="true"></canvas>
-            <span class="orb-caption">INTERVAI VOICE ENGINE</span>
-          </div>
-
-          <div id="log" aria-live="polite"></div>
-
-          <div class="voice-box">
-            <textarea id="say" rows="2" placeholder="Speak with the mic, or type here"></textarea>
-            <div class="row voice-actions">
-              <button id="mic" class="btn-ghost" disabled>Mic on</button>
-              <button id="ask" class="btn-cyan" disabled>Reply to interviewer</button>
+          <div class="role-card role-card-sub">
+            <div class="avatar avatar-cool" aria-hidden="true">AI</div>
+            <div class="role-info">
+              <span class="role-pill pill-slate">Interviewer</span>
+              <strong>IntervAI Hiring Panel</strong>
+              <small>Why-this-line · Sabotage · Paste check</small>
             </div>
+            <span class="online-dot">Online</span>
           </div>
-        </aside>
-      </div>
+        </div>
+        <h2 class="tile-title blue">Custom Roles & Integrity</h2>
+      </section>
+
+      <!-- Tile 6: Live Code Editor Workbench (Main Left) -->
+      <section id="workspace" class="bento-tile tile-copper span-7 you">
+        <div class="workbench-head">
+          <span class="micro-label">LIVE JAVASCRIPT SANDBOX</span>
+          <output id="result" class="status-pill"></output>
+        </div>
+
+        <textarea id="code" spellcheck="false" disabled aria-label="Code editor" placeholder="// Select a question and click Start interview to begin coding..."></textarea>
+
+        <div class="action-bar">
+          <div class="row">
+            <button id="run" class="btn-blue" disabled>Run tests</button>
+            <button id="why" class="btn-subtle" disabled>Why this line?</button>
+            <button id="sabotage" class="btn-subtle" disabled>Sabotage round</button>
+            <button id="finish" class="btn-copper" disabled>Finish and get scorecard</button>
+          </div>
+        </div>
+
+        <pre id="ghost" hidden></pre>
+        <h2 class="tile-title copper">Live Code & Automated Test Runner</h2>
+      </section>
+
+      <!-- Tile 7: AI Twin Voice Engine & Transcript (Main Right) -->
+      <aside class="bento-tile tile-blue span-5 twin">
+        <div class="orb-stage">
+          <canvas id="orb" width="300" height="220" aria-hidden="true"></canvas>
+          <span class="orb-caption">INTERVAI VOICE ENGINE</span>
+        </div>
+
+        <div id="log" aria-live="polite"></div>
+
+        <div class="voice-box">
+          <textarea id="say" rows="2" placeholder="Speak with the mic, or type here"></textarea>
+          <div class="row voice-actions">
+            <button id="mic" class="btn-subtle" disabled>Mic on</button>
+            <button id="ask" class="btn-blue" disabled>Reply to interviewer</button>
+          </div>
+        </div>
+
+        <h2 class="tile-title blue">Real-Time AI Twin Dialogue</h2>
+      </aside>
+
+      <!-- Tile 8: Concentric Radial Test Gauge (Bottom-Left, matches $500 GAIN dial) -->
+      <section class="bento-tile tile-blue span-4 gauge-tile">
+        <div class="gauge-wrap">
+          <svg class="radial-gauge" viewBox="0 0 220 220" aria-hidden="true">
+            <circle cx="110" cy="110" r="92" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1" />
+            <circle cx="110" cy="110" r="72" fill="none" stroke="rgba(111,149,255,0.16)" stroke-width="12" />
+            <circle id="gauge-ring" cx="110" cy="110" r="72" fill="none" stroke="url(#gaugeGrad)" stroke-width="12" stroke-linecap="round" stroke-dasharray="452.39" stroke-dashoffset="452.39" transform="rotate(-90 110 110)" />
+            <circle cx="110" cy="110" r="46" fill="rgba(224,130,83,0.08)" stroke="rgba(224,130,83,0.35)" stroke-width="1" />
+            <defs>
+              <linearGradient id="gaugeGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#e08253" />
+                <stop offset="100%" stop-color="#6f95ff" />
+              </linearGradient>
+            </defs>
+          </svg>
+          <div class="gauge-center">
+            <strong id="gauge-score">0%</strong>
+            <span>PASS RATE</span>
+          </div>
+          <div class="gauge-callout top-right">TESTS<small id="gauge-tests">0 / 0</small></div>
+          <div class="gauge-callout bottom-left">GHOST<small>ACTIVE</small></div>
+        </div>
+        <h2 class="tile-title blue">Live Signal & Pass Telemetry</h2>
+      </section>
+
+      <!-- Tile 9: App Capability Matrix (Bottom-Center, matches 10,000+ Banks grid) -->
+      <section class="bento-tile tile-blue span-4 matrix-tile">
+        <div class="mini-grid">
+          <button class="mini-chip" data-pick="0" type="button"><span>01</span>Two Sum</button>
+          <button class="mini-chip" data-pick="1" type="button"><span>02</span>Brackets</button>
+          <button class="mini-chip" data-pick="2" type="button"><span>03</span>Substring</button>
+          <button class="mini-chip" data-pick="3" type="button"><span>04</span>Intervals</button>
+          <div class="mini-chip static"><span>AI</span>Voice</div>
+          <div class="mini-chip static"><span>2m</span>Sabotage</div>
+          <div class="mini-chip static"><span>RE</span>Ghost</div>
+          <div class="mini-chip static"><span>100</span>Score</div>
+        </div>
+        <h2 class="tile-title blue">Challenge Bank & Modules</h2>
+      </section>
+
+      <!-- Tile 10: Past Interview Ledger (Bottom-Right, matches Unified Contacts) -->
+      <section id="history-tile" class="bento-tile tile-blue span-4 ledger-tile">
+        <div class="inset-panel ledger-panel">
+          <div class="inset-head">
+            <span class="micro-label">RECENT ROUNDS</span>
+            <span class="pill-slate">LAST 10</span>
+          </div>
+          <ol id="history" class="history-list"></ol>
+        </div>
+        <h2 class="tile-title blue">Unified Interview Ledger</h2>
+      </section>
     </main>
-
-    <footer id="insights" class="showcase">
-      <h2 class="section-heading">Built For Real Signal</h2>
-
-      <div class="cards-grid">
-        <article class="feature-card">
-          <span class="card-icon icon-cyan" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="8 7 3 12 8 17"></polyline>
-              <polyline points="16 7 21 12 16 17"></polyline>
-            </svg>
-          </span>
-          <h3>Skill DNA</h3>
-          <div id="dna" class="card-body">Finish one interview to see your skills.</div>
-        </article>
-
-        <article id="history-card" class="feature-card">
-          <span class="card-icon icon-pink" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="currentColor">
-              <path d="M18.5 19H6.5a4.5 4.5 0 0 1-.4-8.98A6 6 0 0 1 17.7 8.4a4.5 4.5 0 0 1 .8 10.6Z"></path>
-            </svg>
-          </span>
-          <h3>Past Interviews</h3>
-          <ol id="history" class="card-body history-list"></ol>
-        </article>
-
-        <article class="feature-card">
-          <span class="card-icon icon-emerald" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="3 4">
-              <circle cx="12" cy="12" r="8"></circle>
-            </svg>
-          </span>
-          <h3>IntervAI Safeguards</h3>
-          <div class="card-body telemetry">
-            <p>Why-this-line probes, 2-minute sabotage debugging, and ghost replay built into every round.</p>
-            <div class="telemetry-row">
-              <span>Tab switches</span>
-              <strong id="switches-count">0</strong>
-            </div>
-          </div>
-        </article>
-      </div>
-    </footer>
   </div>
 
   <dialog id="card">
     <div class="dialog-head">
-      <span class="hero-badge">HIRING SCORECARD</span>
+      <span class="status-badge">HIRING SCORECARD</span>
       <h2 id="verdict"></h2>
     </div>
     <p id="summary"></p>
